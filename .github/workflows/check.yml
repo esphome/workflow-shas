@@ -5,6 +5,10 @@ on:
     - cron: "0 6 * * *"  # Daily at 06:00 UTC
   workflow_dispatch:
 
+# Only the checkout uses GITHUB_TOKEN; the check runs on the GitHub App token
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
